@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|ARM64"><Configuration>Debug</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64"><Configuration>Release</Configuration><Platform>ARM64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <SharedRoot>$(MSBuildThisFileDirectory)</SharedRoot>
+    <RootNamespace>HidMessageBroker</RootNamespace>
+    <EwdkRoot Condition="'$(EwdkRoot)' == ''">E:\</EwdkRoot>
+    <WDKContentRoot>$(EwdkRoot)Program Files\Windows Kits\10\</WDKContentRoot>
+    <WindowsSDKDesktopARM64Support>true</WindowsSDKDesktopARM64Support>
+    <WindowsTargetPlatformVersion>10.0.16299.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Driver</ConfigurationType>
+    <DriverType>KMDF</DriverType>
+    <KmdfVersion>1.15</KmdfVersion>
+    <TargetVersion>Windows10</TargetVersion>
+    <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\</IntDir>
+    <TargetName>$(BrokerAlias)</TargetName>
+    <SignMode>Off</SignMode>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <TreatWarningAsError>true</TreatWarningAsError>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <AdditionalOptions>/kernel /GS /Zl %(AdditionalOptions)</AdditionalOptions>
+      <CompileAs>CompileAsC</CompileAs>
+      <AdditionalIncludeDirectories>$(SharedRoot)include;$(WindowsSdkDir)Include\wdf\kmdf\1.15;$(EwdkRoot)Program Files\Microsoft Visual Studio\2017\BuildTools\VC\Tools\MSVC\14.13.26128\include;$(WindowsSdkDir)Include\$(WindowsTargetPlatformVersion)\ucrt;$(WindowsSdkDir)Include\$(WindowsTargetPlatformVersion)\km\crt;$(WindowsSdkDir)Include\$(WindowsTargetPlatformVersion)\km;$(WindowsSdkDir)Include\$(WindowsTargetPlatformVersion)\shared;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_ARM64_;ARM64;_WIN64;_NO_CRT_STDIO_INLINE;KMDF_VERSION_MAJOR=1;KMDF_VERSION_MINOR=15;NTDDI_VERSION=0x0A000004;_WIN32_WINNT=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalOptions>/driver /subsystem:native,6.03 /entry:FxDriverEntry /machine:arm64 /nodefaultlib %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>ntoskrnl.lib;hal.lib;BufferOverflowFastFailK.lib;WdfDriverEntry.lib;WdfLdr.lib;arm64rt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(WindowsSdkDir)Lib\$(WindowsTargetPlatformVersion)\km\arm64;$(WindowsSdkDir)Lib\wdf\kmdf\arm64\1.15;$(WindowsSdkDir)Lib\$(WindowsTargetPlatformVersion)\um\arm64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>true</IgnoreAllDefaultLibraries>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ResourceCompile Include="$(SharedRoot)src\broker_version.rc" />
+    <ClCompile Include="$(SharedRoot)src\broker_wire.c" />
+    <ClCompile Include="$(SharedRoot)src\broker_control.c" />
+    <ClCompile Include="$(SharedRoot)src\broker_hid.c" />
+    <ClCompile Include="$(SharedRoot)src\broker_driver.c" />
+    <ClCompile Include="$(SharedRoot)src\broker_trace.c" />
+    <ClInclude Include="$(SharedRoot)include\broker_wire.h" />
+    <ClInclude Include="$(SharedRoot)include\broker_driver.h" />
+    <ClInclude Include="$(SharedRoot)include\broker_ioctl.h" />
+    <ClInclude Include="$(SharedRoot)include\broker_trace.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

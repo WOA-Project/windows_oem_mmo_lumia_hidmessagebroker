@@ -1,0 +1,30 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGuid={745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider=%Vendor%
+DriverVer=03/28/2012,1.0.0.0
+CatalogFile=HidMessageBrokerWinRT_G4_02.cat
+
+[Manufacturer]
+%Vendor%=Models,NTarm64
+[Models.NTarm64]
+%DeviceDesc%=Install,HID\HidMessageBroker_G4&Col02
+
+[Install.NT]
+AddProperty=DeviceProperties
+[Install.NT.Services]
+AddService=,2
+[Install.NT.Interfaces]
+AddInterface={4d1e55b2-f16f-11cf-88cb-001111000030},,HidInterface
+[HidInterface]
+AddProperty=InterfaceProperties
+[DeviceProperties]
+{a8b865dd-2e3d-4094-ad97-e593a70c75d6},17,0x11,,1
+[InterfaceProperties]
+{026e516e-b814-414b-83cd-856d6fef4822},6,0x11,,0
+{cbf38310-4a17-4310-a1eb-247f0b67593b},8,0x11,,1
+
+[Strings]
+Vendor="Nokia"
+DeviceDesc="Nokia HID Message Broker Driverless"

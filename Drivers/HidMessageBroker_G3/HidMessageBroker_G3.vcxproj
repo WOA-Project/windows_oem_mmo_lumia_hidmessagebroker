@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><BrokerAlias>HidMessageBroker_G3</BrokerAlias><ProjectGuid>{08F3492E-D60F-4FBC-A584-AC279DA8D26B}</ProjectGuid></PropertyGroup>
+  <Import Project="..\..\Shared\HidMessageBroker\HidMessageBroker.props" />
+</Project>
+
